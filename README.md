@@ -1,0 +1,89 @@
+# DCT-CeilingShelf: ceiling shelves for DataCenter Tycoon
+
+Cable shelves that **hang from the ceiling**, so your cables can cross the room over your racks instead of over the
+floor. There are two: a yellow one for **power** and a green one for **network**.
+
+![A yellow power shelf and a green network shelf hanging from the ceiling, with cables going up to them from the floor](images/shelves.jpg)
+
+> **This is a 0.9 test version.** It has not been tried in co-op with a second player yet, and only in the datacenter
+> you move to at level 10. Back up your saves first, and please report problems in
+> [Issues](https://github.com/EvilGnome93/DCT-CeilingShelf/issues).
+
+## What it does
+
+- Two new items at the end of the build menu: **Power ceiling shelf** and **Network ceiling shelf**. $200 per piece of
+  1 m, from company level 10.
+- Both hang at 2.6 m. Pieces join, also around corners, and you can hang the two kinds right next to each other.
+- Cables lie neatly next to each other in the shelf.
+- Each shelf takes only its own kind of cable. It is full at **6 power** or **8 network** cables.
+- While you place one, the build grid is at shelf height, and the shelf hangs where you look.
+
+![Six power cables next to each other in a power shelf](images/cables.jpg)
+
+![Placing a network shelf: the green preview and the build grid hang at shelf height](images/placing.jpg)
+
+## Laying a cable
+
+The game doesn't plan a route over a ceiling shelf by itself, so you show it the way:
+
+1. Take a cable and click a point on the floor below the shelf.
+2. Look up and click points in the shelf, one at every corner.
+3. Click a point on the floor again where the cable has to come down, and connect it.
+
+Cables can go straight up from the floor, or come from a wall shelf or another ceiling shelf. Within about a second the
+mod gives the cable its own place in the shelf.
+
+<img src="images/from-the-floor.jpg" width="300" alt="A bundle of power cables going straight up from the floor into a power shelf">
+
+### From a wall shelf
+
+Hang the ceiling shelf **right above** the wall shelf, and the cable goes straight up from one to the other. If the ceiling
+shelf only hangs next to the wall shelf, the cable goes down and over the floor first.
+
+![Power cables going straight up from a wall shelf into the power shelf that hangs right above it](images/from-a-wall-shelf.jpg)
+
+## Requirements
+
+- DataCenter Tycoon (Steam, Windows)
+- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 4.0.0
+- [DCT ModKit](https://github.com/MajinBarx/DCTModKit) 0.6.1 or newer
+- **Co-op: every player needs this mod**, in the same version
+
+## Installing
+
+Download `CeilingShelf-v<version>.zip` from [Releases](https://github.com/EvilGnome93/DCT-CeilingShelf/releases) and
+unpack it so you get `DataCenter Tycoon\DCTMods\CeilingShelf\mod.json`. Start the game and load a save.
+
+Back up your saves first, as with any mod: `%LOCALAPPDATA%\AITycoon\Saved\SaveGames`.
+
+## Good to know
+
+- Water, cooling, drain, medium and high voltage lines can't go on a ceiling shelf.
+- Dragging a corner of a cable that is already in a shelf can put it on the floor. Lay the cable again to get it back up.
+- Not tested together with Cable Management, which also changes shelves and cable heights.
+- The cables start to be sorted about 10 seconds after a save has loaded.
+- Do you also use my [Poster](https://github.com/EvilGnome93/DCT-PosterMod) mod? Update it to 1.0.2 or newer.
+
+## Planned integrations
+
+- [Second Floor](https://github.com/TheBeepBoop/DCT-Second-Floor) by Gruff. Not supported yet: ceiling shelves hang at one
+  fixed height, measured from the ground floor.
+
+## Where the shelves come from
+
+The shelf models are the game's own. The game already has hanging cable trays, but they are not in the shop. This mod
+puts them there, and fixes what was needed to use them.
+
+## Problems?
+
+The game's log: `DataCenter Tycoon\AITycoon\Binaries\Win64\ue4ss\UE4SS.log`, lines with `[CeilingShelf]`.
+
+## Removing
+
+Delete the `CeilingShelf` folder. My test save also loaded without the mod: the shelves stay, because they are the game's
+own. They look different then: the network shelf is grey, and the power shelf hangs at the game's own height of 3.2 m, so
+power cables may not line up with it. To be safe, sell the shelves before you remove the mod.
+
+## License
+
+[MIT](LICENSE). This mod only uses the DCT ModKit API; it adds no game assets and changes no game files.
