@@ -46,7 +46,7 @@ shelf only hangs next to the wall shelf, the cable goes down and over the floor 
 
 - DataCenter Tycoon (Steam, Windows)
 - [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 4.0.0
-- [DCT ModKit](https://github.com/MajinBarx/DCTModKit) 0.6.1 or newer
+- [DCT ModKit](https://github.com/MajinBarx/DCTModKit) 0.8.0 or newer
 - **Co-op: every player needs this mod**, in the same version
 
 ## Installing
@@ -62,7 +62,7 @@ Back up your saves first, as with any mod: `%LOCALAPPDATA%\AITycoon\Saved\SaveGa
 - Dragging a corner of a cable that is already in a shelf can put it on the floor. Lay the cable again to get it back up.
 - Not tested together with Cable Management, which also changes shelves and cable heights.
 - The cables start to be sorted about 10 seconds after a save has loaded.
-- Do you also use my [Poster](https://github.com/EvilGnome93/DCT-PosterMod) mod? Update it to 1.0.2 or newer.
+- Do you also use my [Poster](https://github.com/EvilGnome93/DCT-PosterMod) mod? Update it to 1.0.3 or newer: with older versions the shelves can be missing from the build menu.
 
 ## Planned integrations
 

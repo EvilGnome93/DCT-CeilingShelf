@@ -20,6 +20,8 @@ local function valid(o)
   local ok, r = pcall(function() return o:IsValid() end)
   return ok and r == true
 end
+-- Sold objects stay in memory for up to a minute and IsValid still accepts them, so placed things are checked with this.
+local alive = DCT.valid
 
 -- Why a cable may not lie in a shelf, or nil when it may.
 function M.refuse(kind, level)
@@ -39,7 +41,7 @@ function M.level_at(p)
       local at, yaw = t:K2_GetActorLocation(), math.rad(t:K2_GetActorRotation().Yaw)
       local dx, dy = p.X - at.X, p.Y - at.Y
       local along, across = dx * math.cos(yaw) + dy * math.sin(yaw), dy * math.cos(yaw) - dx * math.sin(yaw)
-      if abs(along) < t.Cells * t.CellSize / 2 and abs(across) < t.CellSize / 2 then return t.Level end
+      if abs(along) < t.Cells * t.CellSize / 2 and abs(across) < t.CellSize / 2 and alive(t) then return t.Level end
     end
   end
   return nil
@@ -86,8 +88,7 @@ local function tell(pc, text)
   local now = os.clock()
   if text == told and now - told_at < 1 then return end
   told, told_at = text, now
-  local sub = DCT.find("BaquSteamMPSubsystem")
-  if sub then sub:PushNotification(FText(text), 2) end
+  DCT.toast(text, "warning")
 end
 M.tell = tell
 

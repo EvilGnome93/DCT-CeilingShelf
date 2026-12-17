@@ -17,16 +17,8 @@ local function valid(o)
   return ok and r == true
 end
 
--- The company level, or nil while it is not known (no save open).
-function M.now()
-  local state = DCT.game_state()
-  if not valid(state) then return nil end
-  local progression = state.Progression
-  return valid(progression) and progression:GetLevel() or nil
-end
-
 function M.locked()
-  local level = M.now()
+  local level = DCT.level()     -- nil while no save is open
   return level ~= nil and level < M.UNLOCK_LEVEL
 end
 

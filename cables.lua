@@ -35,6 +35,8 @@ local function valid(o)
   local ok, r = pcall(function() return o:IsValid() end)
   return ok and r == true
 end
+-- Sold objects stay in memory for up to a minute and IsValid still accepts them, so placed things are checked with this.
+local alive = DCT.valid
 local function name(o) return o:GetFName():ToString() end
 local function copy(p)
   local q = {}
@@ -239,7 +241,7 @@ function M.count_at(p, map, cables, skip)
         here = here or (abs(r.line - across) < 1 and along > r.lo - half and along < r.hi + half)
       end
     end
-    if here and not (skip and valid(c.o) and c.o:GetFullName() == skip) then n = n + 1 end
+    if here and alive(c.o) and not (skip and c.o:GetFullName() == skip) then n = n + 1 end
   end
   return n
 end
@@ -291,7 +293,7 @@ function M.new(opt)
   end
 
   local function solve(c)
-    if not valid(c.o) then return end
+    if not alive(c.o) then return end
     local p = copy(c.points)
     local dips = M.undip(p)
     if dips > 0 then
@@ -358,7 +360,7 @@ function M.new(opt)
         end
         local t = list[at]
         -- Wall shelves are of the same class, but have no rails.
-        if valid(t) and valid(t.Rails) and not t.bGone and not name(t):find("Default__", 1, true) then
+        if alive(t) and valid(t.Rails) and not t.bGone and not name(t):find("Default__", 1, true) then
           local l = t:K2_GetActorLocation()
           M.add_tray(pass, l.X, l.Y, t:K2_GetActorRotation().Yaw, t.Cells, t.CellSize, heights[t.Level])
         end
@@ -376,9 +378,9 @@ function M.new(opt)
           return
         end
         local o = list[at][1]
-        if valid(o) then
+        if alive(o) then
           for _, l in ipairs(list[at][2]) do
-            if valid(o[l.src]) then
+            if alive(o[l.src]) then
               local p = read(o, l.prop)
               if #p >= 2 then
                 local key = name(o) .. "." .. l.prop
