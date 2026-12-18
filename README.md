@@ -59,15 +59,18 @@ Back up your saves first, as with any mod: `%LOCALAPPDATA%\AITycoon\Saved\SaveGa
 ## Good to know
 
 - Water, cooling, drain, medium and high voltage lines can't go on a ceiling shelf.
+- Not under a low ceiling: a shelf needs at least 3.5 m of room above the floor.
 - Dragging a corner of a cable that is already in a shelf can put it on the floor. Lay the cable again to get it back up.
 - Not tested together with Cable Management, which also changes shelves and cable heights.
 - The cables start to be sorted about 10 seconds after a save has loaded.
 - Do you also use my [Poster](https://github.com/EvilGnome93/DCT-PosterMod) mod? Update it to 1.0.3 or newer: with older versions the shelves can be missing from the build menu.
 
-## Planned integrations
+## Other mods
 
-- [Second Floor](https://github.com/TheBeepBoop/DCT-Second-Floor) by Gruff. Not supported yet: ceiling shelves hang at one
-  fixed height, measured from the ground floor.
+- [Second Floor](https://github.com/TheBeepBoop/DCT-Second-Floor) by Gruff: shelves hang under the floor and upstairs.
+  Wires stop at the floor above, also for shelves built before the floor.
+- [The Office](https://github.com/p0st21/DCT-TheOffice) by p0st21: its room has a 3 m ceiling, too low for a shelf.
+- [Area Extension](https://github.com/ModworksDCT/DCT-AreaExtension) by ModworksDCT: not in the yards or in its office.
 
 ## Where the shelves come from
 

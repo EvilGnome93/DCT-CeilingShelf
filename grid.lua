@@ -11,7 +11,8 @@ local ABOVE_FLOOR = 248      -- cm, just under the crossbars
 local PIECES = { SM_DCT_TrayPiece = true, SM_DCT_TrayPiece2 = true }   -- preview models of the two shelves
 local PLANE = "/Engine/BasicShapes/Plane.Plane"
 local MESH_CLASS = "/Script/Engine.StaticMeshComponent"
-local AIM_HEIGHT = 255       -- cm
+local AIM_HEIGHT = 255       -- cm above the floor the player stands on (also upstairs, with the Second Floor mod)
+local AIM_MOVE = 30          -- cm: move the surface along when the player is this much higher or lower
 local AIM_SIZE = 6000        -- cm to each side
 local VISIBILITY, BLOCK, IGNORE = 3, 2, 0     -- the game aims with the Visibility channel
 local WORLD_DYNAMIC = 1      -- not WorldStatic: the game looks for the floor among those
@@ -66,13 +67,19 @@ local function aim_surface(on)
     aim:SetCollisionResponseToChannel(VISIBILITY, BLOCK)
     aim:SetGenerateOverlapEvents(false)
   end
-  if (aim:GetCollisionEnabled() ~= 0) == on then return end
+  local is_on = aim:GetCollisionEnabled() ~= 0
   if on then
     local pawn = DCT.player().Pawn
     if not valid(pawn) then return end
     local l = pawn:K2_GetActorLocation()
-    aim:K2_SetWorldLocation({ X = l.X, Y = l.Y, Z = AIM_HEIGHT }, false, {}, true)
+    local half = 90
+    pcall(function() half = pawn.CapsuleComponent:GetScaledCapsuleHalfHeight() end)
+    local z = l.Z - half + AIM_HEIGHT
+    if not is_on or math.abs(aim:K2_GetComponentLocation().Z - z) > AIM_MOVE then
+      aim:K2_SetWorldLocation({ X = l.X, Y = l.Y, Z = z }, false, {}, true)
+    end
   end
+  if is_on == on then return end
   aim:SetCollisionEnabled(on and 1 or 0)                  -- 1 = only for lines and questions, never solid
 end
 

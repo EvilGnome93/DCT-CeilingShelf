@@ -7,6 +7,7 @@ local cables = require("cables")
 local rules = require("rules")
 local rods = require("rods")
 local level = require("level")
+local headroom = require("headroom")
 
 -- Height -------------------------------------------------------------------------
 -- A tray reads its height once, when it appears. So it is set right away, and checked again per map.
@@ -72,6 +73,10 @@ every(500, "shelf look", looks.refresh)
 every(500, "wires", rods.refresh)
 every(100, "build grid and aim", grid.refresh)
 every(500, "shop picture", cards.refresh)
+
+-- Low ceilings ----------------------------------------------------------------------
+-- No shelf where the ceiling is lower than 3.5 m, like the room of The Office mod.
+DCT.on_can_place(headroom.veto)
 
 -- Unlock level -------------------------------------------------------------------
 level.tell = rules.tell

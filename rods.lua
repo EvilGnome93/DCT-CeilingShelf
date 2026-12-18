@@ -1,6 +1,7 @@
 -- Repairs wires that do not reach the ceiling. The game makes them too short in two cases (16.12.2026):
 -- a shelf that was moved gets wires of 1 m, and a wire next to another shelf stops at that shelf.
--- Only visual, nothing is saved. A wire only ever gets longer.
+-- Only visual, nothing is saved. A wire also gets shorter when something that is not a shelf comes in its way,
+-- like the floor of the Second Floor mod bought after the shelf was built (18.12.2026).
 local M = {}
 
 local ABOVE = 25         -- cm above the foot of a wire: look for the ceiling from there, past the shelves next to it
@@ -22,13 +23,22 @@ local function transform(comp, i, world)
   return out.OutInstanceTransform or out
 end
 
--- Height of the ceiling above a point, or nil. The same kind of look the game itself uses.
+-- Is the thing a look hit a cable shelf? nil when the hit can not be read: then a wire is never made shorter.
+local function hit_shelf(h)
+  local ok, a = pcall(function() return h.Component:Get():GetOwner() end)   -- HitObjectHandle.Actor is nil in UE4SS
+  if not (ok and valid(a)) then return nil end
+  local okc, name = pcall(function() return a:GetClass():GetFName():ToString() end)
+  if not okc or type(name) ~= "string" then return nil end
+  return name:find("CableTray", 1, true) ~= nil
+end
+
+-- Height of the ceiling above a point and what was hit, or nil. The same kind of look the game itself uses.
 local function ceiling(world, p, reach)
   local lib, hit = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary"), {}
   local from, to = { X = p.X, Y = p.Y, Z = p.Z + ABOVE }, { X = p.X, Y = p.Y, Z = p.Z + reach }
   if not lib:LineTraceSingle(world, from, to, 0, false, {}, 0, hit, true, BLACK, BLACK, 0) then return nil end
   local h = hit.OutHit or hit
-  return h.Time and from.Z + h.Time * (to.Z - from.Z)
+  return h.Time and from.Z + h.Time * (to.Z - from.Z), h
 end
 
 local function repair(tray, world)
@@ -37,11 +47,13 @@ local function repair(tray, world)
   local n, count = 0, rods:GetInstanceCount()
   for i = 0, count - 1 do
     local w = transform(rods, i, true)
-    local length = w and w.Scale3D.Z * ROD
-    if w and length < tray.MaxRodLength - 1 then
-      local top = ceiling(world, w.Translation, tray.MaxRodLength)
+    if w then
+      local length = w.Scale3D.Z * ROD
+      local top, h = ceiling(world, w.Translation, tray.MaxRodLength)
       local want = top and top - w.Translation.Z
-      if want and want > length + 2 then
+      local longer = want and length < tray.MaxRodLength - 1 and want > length + 2
+      local shorter = want and want < length - 2 and hit_shelf(h) == false
+      if longer or shorter then
         local l = transform(rods, i, false)
         rods:UpdateInstanceTransform(i, {
           Rotation = { X = l.Rotation.X, Y = l.Rotation.Y, Z = l.Rotation.Z, W = l.Rotation.W },
