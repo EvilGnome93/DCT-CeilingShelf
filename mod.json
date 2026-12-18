@@ -1,12 +1,12 @@
 {
   "id": "CeilingShelf",
   "name": "Ceiling Shelf",
-  "version": "0.9.2",
+  "version": "1.0.0",
   "author": "EvilGnome93",
-  "description": "Cable shelves that hang from the ceiling, one for power and one for network cables. Co-op is not tested yet (every player needs this mod).",
+  "description": "Cable shelves that hang from the ceiling, one for power and one for network cables. Works in co-op (every player needs this mod).",
   "descriptions": {
-    "nl": "Kabelgoten die aan het plafond hangen, één voor stroom en één voor netwerkkabels. Co-op is nog niet getest (elke speler heeft deze mod nodig).",
-    "de": "Kabelregale, die an der Decke hängen, eins für Strom- und eins für Netzwerkkabel. Koop ist noch nicht getestet (jeder Spieler braucht diese Mod)."
+    "nl": "Kabelgoten die aan het plafond hangen, één voor stroom en één voor netwerkkabels. Werkt in co-op (elke speler heeft deze mod nodig).",
+    "de": "Kabelregale, die an der Decke hängen, eins für Strom- und eins für Netzwerkkabel. Funktioniert im Koop (jeder Spieler braucht diese Mod)."
   },
   "min_modkit": "0.8.0",
   "multiplayer": "any"

@@ -5,8 +5,7 @@ floor. There are two: a yellow one for **power** and a green one for **network**
 
 ![A yellow power shelf and a green network shelf hanging from the ceiling, with cables going up to them from the floor](images/shelves.jpg)
 
-> **This is a 0.9 test version.** It has not been tried in co-op with a second player yet, and only in the datacenter
-> you move to at level 10. Back up your saves first, and please report problems in
+> Tested in co-op, in the datacenter you move to at level 10. Back up your saves first, and please report problems in
 > [Issues](https://github.com/EvilGnome93/DCT-CeilingShelf/issues).
 
 ## What it does
