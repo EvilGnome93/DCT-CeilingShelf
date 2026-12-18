@@ -69,7 +69,9 @@ Back up your saves first, as with any mod: `%LOCALAPPDATA%\AITycoon\Saved\SaveGa
 
 - [Second Floor](https://github.com/TheBeepBoop/DCT-Second-Floor) by Gruff: shelves hang under the floor and upstairs.
   Wires stop at the floor above, also for shelves built before the floor.
-- [The Office](https://github.com/p0st21/DCT-TheOffice) by p0st21: its room has a 3 m ceiling, too low for a shelf.
+- [The Office](https://github.com/p0st21/DCT-TheOffice) 0.2.1 by p0st21: its room has a 3 m ceiling, too low for a shelf.
+  The Office is supported in version 0.2.1 only. Version 0.2.4 brings a second floor of its own, which does not go
+  together with Second Floor, so it is not supported.
 - [Area Extension](https://github.com/ModworksDCT/DCT-AreaExtension) by ModworksDCT: not in the yards or in its office.
 
 ## Where the shelves come from
