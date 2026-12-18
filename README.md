@@ -50,7 +50,10 @@ shelf only hangs next to the wall shelf, the cable goes down and over the floor 
 
 ## Installing
 
-Download `CeilingShelf-v<version>.zip` from [Releases](https://github.com/EvilGnome93/DCT-CeilingShelf/releases) and
+The easy way: install **Ceiling Shelf** with the [ModRack Launcher](https://github.com/ModworksDCT/DCT-Launcher) (before: DCT Launcher).
+It also installs UE4SS and the DCT ModKit, and keeps the mod up to date.
+
+By hand: download `CeilingShelf-v<version>.zip` from [Releases](https://github.com/EvilGnome93/DCT-CeilingShelf/releases) and
 unpack it so you get `DataCenter Tycoon\DCTMods\CeilingShelf\mod.json`. Start the game and load a save.
 
 Back up your saves first, as with any mod: `%LOCALAPPDATA%\AITycoon\Saved\SaveGames`.
