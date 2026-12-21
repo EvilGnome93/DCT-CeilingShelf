@@ -93,4 +93,8 @@ power cables may not line up with it. To be safe, sell the shelves before you re
 
 ## License
 
-[MIT](LICENSE). This mod only uses the DCT ModKit API; it adds no game assets and changes no game files.
+All rights reserved, see [LICENSE](LICENSE). You're free to play with this mod and show it in videos and streams. Want to
+use its code, models or pictures, or upload it somewhere else? Just ask me first.
+Versions up to and including 1.0.1 were released under the MIT License and stay under it.
+
+This mod only uses the DCT ModKit API; it adds no game assets and changes no game files.
